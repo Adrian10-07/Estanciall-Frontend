@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Configuración para evitar el error de colores OKLCH */
+@theme {
+  --color-*: initial;
+}
+
+:root {
+  /* Colores base en formato estándar */
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+/* Estilos para que el reporte salga bien en la captura */
+#report-content {
+  background-color: white !important;
+  color: #1e293b !important;
+  min-height: 100%;
+}
+
+/* Evita que elementos innecesarios salgan en el PDF */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Estilos específicos para impresión */
+  body {
+    background-color: white;
+  }
+
+  #report-content {
+    box-shadow: none;
+    border: none;
+  }
+
+  .pdf-section {
+    page-break-inside: avoid;
+    display: block !important;
+    overflow: visible !important;
+    display:grid;
+  }
+
+  /* Asegurar que las gráficas se rendericen bien */
+  svg {
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Tablas legibles en PDF */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  td, th {
+    padding: 8px 4px !important;
+    word-break: break-word;
+  }
+
+  /* Bordes visibles en tablas */
+  td, th {
+    border: 1px solid #e2e8f0 !important;
+  }
+}
+
+/* Estilos para secciones */
+.pdf-section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background-color: white;
+  margin-bottom: 24px;
+  /* Evitar que se corte el contenido */
+  overflow: hidden;
+  display: grid;
+}
+
+/* Asegurar que el contenido de gráficas sea visible */
+.pdf-section canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Leyendas y texto pequeño sean legibles */
+.pdf-section text {
+  font-size: 10px;
+}
+
+/* Estilos para mejor contraste en PDF */
+.pdf-section h3 {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pdf-section p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Colores fuertes para alertas */
+.bg-red-50 {
+  background-color: #fef2f2 !important;
+}
+
+.border-red-200 {
+  border-color: #fecaca !important;
+}
+
+.bg-amber-50 {
+  background-color: #fffbeb !important;
+}
+
+.bg-green-50 {
+  background-color: #f0fdf4 !important;
+}
+
+/* Grid responsive en PDF */
+@media print {
+  .grid {
+    display: block !important;
+  }
+
+  .grid > * {
+    margin-bottom: 16px;
+  }
+}
+
+/* Hacer que los contenedores de gráficas sean flexibles */
+.recharts-wrapper {
+  display: block !important;
+}
